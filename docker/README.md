@@ -112,7 +112,6 @@ curl -fsS -o /dev/null -w "%{http_code}\n" http://127.0.0.1:8084/api/session
 |------|------|
 | 页面或接口没有更新 | 重新 `build` 后再 `up -d`。页面打在同一个镜像里 |
 | 登录后刷新掉登录态 | 从 `https://familytree.zhangzhicheng.info` 进入，并确认 `COOKIE_SECURE=true` |
-| 登录限流把所有人算成同一个 IP | 把日志里的对端地址追加到 `TRUSTED_PROXY`，然后 `up -d` |
 | SQLite 需重置 | 停止栈后替换或删除 `docker/sqlitefile/familytree.db`，再 `up -d` |
 
 ## 接入 tencentDocker 边缘网关

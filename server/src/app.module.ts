@@ -6,18 +6,15 @@ import { PeopleModule } from './people/people.module';
 import { SeedService } from './seed/seed.service';
 import { StartupService } from './startup.service';
 
-const staticDir = process.env.STATIC_DIR;
-
 @Module({
   imports: [
-    ...(staticDir
-      ? [
-          ServeStaticModule.forRoot({
-            rootPath: staticDir,
-            exclude: /^\/api(\/|$)/,
-          }),
-        ]
-      : []),
+    ServeStaticModule.forRootAsync({
+      // 在初始化时读环境变量，而不是模块加载时，让 .env 里的 STATIC_DIR 也能生效
+      useFactory: () => {
+        const staticDir = process.env.STATIC_DIR;
+        return staticDir ? [{ rootPath: staticDir, exclude: /^\/api(\/|$)/ }] : [];
+      },
+    }),
     DatabaseModule,
     AuthModule,
     PeopleModule,

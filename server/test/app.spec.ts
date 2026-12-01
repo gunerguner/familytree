@@ -47,30 +47,26 @@ describe('familytree api', () => {
     assert.equal(tree.status, 401);
   });
 
-  it('rejects a wrong password and locks the address', async () => {
-    const ip = '203.0.113.10';
+  it('rejects wrong passwords without locking the address', async () => {
     for (let i = 0; i < 8; i += 1) {
       const response = await agent()
         .post('/api/session')
         .set('X-Familytree', '1')
-        .set('X-Forwarded-For', ip)
         .send({ username: 'zhang', password: 'nope-nope' });
       assert.equal(response.status, 401);
       assert.deepEqual(response.body, { error: '账号或密码不正确' });
     }
-    const locked = await agent()
+    const recovered = await agent()
       .post('/api/session')
       .set('X-Familytree', '1')
-      .set('X-Forwarded-For', ip)
       .send({ username: 'zhang', password: 'password1' });
-    assert.equal(locked.status, 429);
+    assert.equal(recovered.status, 204);
   });
 
   it('logs in, reads the tree, and logs out', async () => {
     const login = await agent()
       .post('/api/session')
       .set('X-Familytree', '1')
-      .set('X-Forwarded-For', '203.0.113.20')
       .send({ username: 'zhang', password: 'password1' });
     assert.equal(login.status, 204);
     cookie = cookieFrom(login);
@@ -87,7 +83,6 @@ describe('familytree api', () => {
     const relogin = await agent()
       .post('/api/session')
       .set('X-Familytree', '1')
-      .set('X-Forwarded-For', '203.0.113.21')
       .send({ username: 'zhang', password: 'password1' });
     cookie = cookieFrom(relogin);
   });

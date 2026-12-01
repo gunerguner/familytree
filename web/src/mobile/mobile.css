@@ -1,0 +1,7 @@
+/* 移动端增量令牌；颜色全部沿用 main.css 的 --color-*，这里只补尺寸、动效与安全区 */
+:root {
+  --m-tap: 44px;
+  --m-screen-pad: 16px;
+  --m-sheet-radius: 10px;
+  --m-ease: cubic-bezier(0.32, 0.72, 0, 1);
+}

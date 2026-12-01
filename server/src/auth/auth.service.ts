@@ -1,10 +1,4 @@
-import {
-  HttpException,
-  Inject,
-  Injectable,
-  Logger,
-  UnauthorizedException,
-} from '@nestjs/common';
+import { Inject, Injectable, Logger, UnauthorizedException } from '@nestjs/common';
 import { Request, Response } from 'express';
 import { DataSource, Repository } from 'typeorm';
 import { DATA_SOURCE } from '../database/database.module';
@@ -15,16 +9,11 @@ import { Session } from './session.entity';
 import { issueToken, tokenHash } from './token';
 
 const COOKIE = 'familytree_session';
-const WINDOW_MS = 10 * 60 * 1000;
-const MAX_FAILS = 8;
 const SESSION_MS = 14 * 24 * 60 * 60 * 1000;
-
-type Bucket = { fails: number; resetAt: number };
 
 @Injectable()
 export class AuthService {
   private readonly logger = new Logger(AuthService.name);
-  private readonly buckets = new Map<string, Bucket>();
   private readonly accounts: Repository<Account>;
   private readonly sessions: Repository<Session>;
 
@@ -51,32 +40,12 @@ export class AuthService {
     );
   }
 
-  clientIp(req: Request): string {
-    const remote = req.socket?.remoteAddress ?? '';
-    const normalized = remote.replace(/^::ffff:/, '');
-    const trusted = new Set(['127.0.0.1', '::1']);
-    const extra = process.env.TRUSTED_PROXY;
-    if (extra) {
-      for (const item of extra.split(',')) trusted.add(item.trim());
-    }
-    if (trusted.has(remote) || trusted.has(normalized)) {
-      const forwarded = req.header('x-forwarded-for');
-      if (forwarded) return forwarded.split(',')[0].trim();
-    }
-    return normalized || remote || 'unknown';
-  }
-
-  async login(username: string, password: string, ip: string, res: Response): Promise<void> {
-    if (this.locked(ip)) {
-      throw new HttpException({ error: '稍后再试' }, 429);
-    }
+  async login(username: string, password: string, res: Response): Promise<void> {
     const account = await this.accounts.findOne({ where: { username } });
     if (!account || !verifyPassword(password, account.passwordHash)) {
-      this.recordFailure(ip);
-      this.logger.warn(`登录失败 ip=${ip} username=${username}`);
+      this.logger.warn(`登录失败 username=${username}`);
       throw new UnauthorizedException({ error: '账号或密码不正确' });
     }
-    this.buckets.delete(ip);
     await this.sessions.delete({ accountId: account.id });
     const secret = this.secret();
     const issued = issueToken(secret);
@@ -122,26 +91,6 @@ export class AuthService {
       throw new Error('SESSION_SECRET 至少需要 32 个字符');
     }
     return secret;
-  }
-
-  private locked(ip: string): boolean {
-    const bucket = this.buckets.get(ip);
-    if (!bucket) return false;
-    if (bucket.resetAt <= Date.now()) {
-      this.buckets.delete(ip);
-      return false;
-    }
-    return bucket.fails >= MAX_FAILS;
-  }
-
-  private recordFailure(ip: string): void {
-    const now = Date.now();
-    const bucket = this.buckets.get(ip);
-    if (!bucket || bucket.resetAt <= now) {
-      this.buckets.set(ip, { fails: 1, resetAt: now + WINDOW_MS });
-      return;
-    }
-    bucket.fails += 1;
   }
 
   private readCookie(req: Request): string | undefined {

@@ -19,8 +19,8 @@ export class SessionController {
   @Public()
   @Post()
   @HttpCode(204)
-  async login(@Body() body: LoginDto, @Req() req: Request, @Res({ passthrough: true }) res: Response) {
-    await this.auth.login(body.username, body.password, this.auth.clientIp(req), res);
+  async login(@Body() body: LoginDto, @Res({ passthrough: true }) res: Response) {
+    await this.auth.login(body.username, body.password, res);
   }
 
   @Get()

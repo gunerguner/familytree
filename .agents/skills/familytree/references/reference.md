@@ -11,7 +11,7 @@ SKILL.md 的扩展材料。改接口、年龄、画树、会话或部署时按�
 | 环境变量 | `server/src/config.ts`、`docker/.env.example` |
 | 错误正文 | `server/src/api-exception.filter.ts` |
 | 会话守卫 | `server/src/auth/session.guard.ts` |
-| 登录限流与 Cookie | `server/src/auth/auth.service.ts` |
+| 登录与 Cookie | `server/src/auth/auth.service.ts` |
 | 密码 / 令牌 | `server/src/auth/password.ts`、`server/src/auth/token.ts` |
 | 人物读写 | `server/src/people/people.service.ts`、`people.controller.ts`、`person.dto.ts` |
 | 年龄 | `server/src/people/age.ts` |
@@ -21,8 +21,11 @@ SKILL.md 的扩展材料。改接口、年龄、画树、会话或部署时按�
 | 重置密码 | `server/src/reset-password.ts` |
 | 前端请求 | `web/src/api/client.ts`、`web/src/api/types.ts` |
 | 树状态 | `web/src/stores/tree.ts`、`web/src/stores/session.ts` |
-| 布局 / Vue Flow | `web/src/lib/layout.ts`、`web/src/lib/flow.ts` |
-| 页面 | `web/src/views/login-view.vue`、`web/src/views/tree-view.vue` |
+| 布局 / Vue Flow（桌面） | `web/src/lib/layout.ts`、`web/src/lib/flow.ts` |
+| 页面 | `web/src/views/login-view.vue`、`web/src/views/tree-view.vue`（两端共用登录页） |
+| 移动端入口与端型 | `web/m.html`、`web/src/mobile/main.ts`、`web/src/mobile/env.ts` |
+| 移动端大纲 | `web/src/mobile/outline.ts`、`web/src/mobile/components/m-outline.vue` |
+| `/m` 静态回落 | `server/src/app-setup.ts` |
 | 主题 | `web/src/theme.ts`、`web/src/styles/main.css` |
 | Docker | `docker/Dockerfile`、`docker/docker-compose.yml`、`docker/entrypoint.sh` |
 
@@ -46,7 +49,6 @@ SKILL.md 的扩展材料。改接口、年龄、画树、会话或部署时按�
 | 404 | 「找不到这个人」 |
 | 409 | 亲子成环，「这样会把祖先收成自己的后代」 |
 | 422 | 姓名为空、引用的人不存在、指向自己、父母或婚姻重复 |
-| 429 | 登录过于频繁，「稍后再试」 |
 
 ### POST `/api/session`
 
@@ -60,7 +62,7 @@ SKILL.md 的扩展材料。改接口、年龄、画树、会话或部署时按�
 
 Cookie 名 `familytree_session`。值是 `base64url(32 字节随机数) + "." + hex(hmac)`。HMAC 密钥是 `SESSION_SECRET`。库里的 `token_hash` 只覆盖随机数那段。`HttpOnly`、`SameSite=Lax`、`Path=/`。`COOKIE_SECURE=true` 时加 `Secure`。有效期与会话行同为 14 天，从登录时算起，中途不顺延。
 
-同一 IP 10 分钟内失败 8 次之后 429。成功登录清掉该 IP 的计数。只当直接连接来自回环或 `TRUSTED_PROXY` 时，才用 `X-Forwarded-For` 最左侧一段。
+登录失败不做限流与锁定，失败会记一条不含密码的日志。
 
 同一账号再次登录会先删掉该账号的全部会话。
 
@@ -200,9 +202,11 @@ Cookie 名 `familytree_session`。值是 `base64url(32 字节随机数) + "." + 
 
 `toFlow` 把坐标交给 Vue Flow。节点 `draggable`、`connectable`、`selectable` 都是 false。缩放 0.4–1.8。Vue Flow 对单向 `nodes` 绑定只在数组长度变化时重读，所以 `tree-canvas.vue` 在布局变化后调用 `setNodes` / `setEdges`。
 
-路由：`/` 族谱，`/login` 登录。打开某人用 `/?person=<id>`，新建用 `/?create=1`（两者同时存在时以新建为准）。id 不是正整数则忽略。
+移动端不排坐标、不用 `layout.ts`：`buildOutline` 从同一套 `rootIds` 出发，把血亲链摊成缩进列表（每级 18px）。配偶（含续弦）作为同代 `spouse` 行紧跟本人，配偶名下的子女也归到这一行；每个 id 只出现一次。折叠集合与桌面同键，只藏后代、保留配偶行。深链定位前用 `ancestorIds` 展开被折叠的祖先。
 
-详情面板是右侧 `NDrawer`（桌面与窄屏一致；窄屏底部抽屉等移动端单独适配）。空字段直接省略，全部为空时显示「暂无记述」，不写「未知」。`age === null` 时不出现年龄行。卡片第二行只在有 `birthYear`、「已卒」或数字年龄时出现。
+路由：桌面 `/`、`/login`；移动端 `/m`、`/m/login`、`/m/search`。打开某人用 `?person=<id>`，新建用 `?create=1`（两者同时存在时以新建为准）。id 不是正整数则忽略。
+
+详情面板：桌面是右侧 `NDrawer`；移动端是底部抽屉 `m-sheet`（peek / full / 全屏），内容仍复用 `person-panel.vue`。空字段直接省略，全部为空时显示「暂无记述」，不写「未知」。`age === null` 时不出现年龄行。卡片第二行只在有 `birthYear`、「已卒」或数字年龄时出现。
 
 保存成功后用返回的详情更新面板，再 `loadTree()`；`loadTree()` 失败不影响保存结果，提示「已保存，但列表刷新失败」。删除成功后关掉面板并重新取树。
 
@@ -230,8 +234,7 @@ Cookie 名 `familytree_session`。值是 `base64url(32 字节随机数) + "." + 
 | `SESSION_SECRET` | 至少 32 字符，否则拒绝启动 |
 | `BOOTSTRAP_USERNAME` / `BOOTSTRAP_PASSWORD` | 仅 `accounts` 为空时创建第一个账号。用户名 1–32。缺了就退出 |
 | `COOKIE_SECURE` | 默认 false。HTTPS 反代后设 `true` |
-| `TRUSTED_PROXY` | 逗号分隔。默认只信任回环 |
-| `STATIC_DIR` | 生产 `/app/static`。开发不设 |
+| `STATIC_DIR` | 生产 `/app/static`。开发不设。目录里有 `m.html` 时才启用 `/m` 回落 |
 | `PORT` | 开发 3000，容器 8080 |
 | `NODE_ENV` | 生产 `production` |
 | `TZ` | 镜像设为 `Asia/Shanghai` |
@@ -261,11 +264,13 @@ npm、better-sqlite3 预编译包、Node 头文件、Docker 基础镜像和 Debi
 |----|------|------|
 | 后端年龄 | `server/test/age.spec.ts`（Jest） | `cd server && npm test` |
 | 后端 HTTP | `server/test/app.spec.ts`（编译后 `node --test`） | 同上。临时 SQLite，不碰开发库 |
-| 前端布局与 flow | `web/test/*.test.ts`（Vitest） | `cd web && npm test` |
+| 静态页与 `/m` 回落 | `server/test/static.spec.ts`（生产生命周期 + supertest） | 同上 |
+| 前端布局与 flow | `web/test/layout.test.ts`、`flow.test.ts`（Vitest） | `cd web && npm test` |
+| 移动端大纲与端型 | `web/test/mobile-outline.test.ts`、`mobile-env.test.ts`、`redirect.test.ts` | `cd web && npm test` |
 
 `app.spec.ts` 在 import 应用之前设置 `DATABASE_PATH`、`SESSION_SECRET`、引导账号。HTTP 用例要带 `X-Familytree: 1`。契约断言只看状态码和 `{ error, fields? }`。
 
-新增接口补一条成功和一条失败。改 `rootIds` 或折叠时补 `web/test/layout.test.ts`。修 bug 先写能复现的用例。
+新增接口补一条成功和一条失败。改 `rootIds` 或折叠时补 `web/test/layout.test.ts`，并确认移动端大纲（`mobile-outline.test.ts`）同时更新。修 bug 先写能复现的用例。
 
 ## 变更影响面
 
@@ -276,6 +281,7 @@ npm、better-sqlite3 预编译包、Node 头文件、Docker 基础镜像和 Debi
 | `deriveAge` | `server/test/age.spec.ts`。前端不要再解析原文 |
 | `replaceRelations` | 成环 409 是否回滚；侧卡与根是否仍由「有没有父母」决定 |
 | `layout.ts` | `web/test/layout.test.ts`；`flow.ts` 的节点 id（人物 id、`fold:<id>`） |
+| 移动端大纲 / 入口 | `web/test/mobile-outline.test.ts`、`mobile-env.test.ts`、`server/test/static.spec.ts` |
 | Cookie / `SESSION_SECRET` | 已登录浏览器会全部失效 |
 | `family.json` | 只影响空库。已有库不会重灌 |
 | `docker/Dockerfile` | 前后端都在同一镜像里，都要重建 |

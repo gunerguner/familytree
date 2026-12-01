@@ -199,4 +199,14 @@ defineExpose({ submit });
   gap: 8px;
   width: 100%;
 }
+
+/* 窄屏上关系行收拢：选人占整行，角色、顺序、移除并作一行 */
+@media (max-width: 480px) {
+  .row {
+    grid-template-columns: 1fr 6rem auto;
+  }
+  .row > :first-child {
+    grid-column: 1 / -1;
+  }
+}
 </style>

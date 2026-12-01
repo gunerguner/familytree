@@ -7,5 +7,5 @@
     "declaration": false,
     "sourceMap": false
   },
-  "files": ["test/app.spec.ts"]
+  "files": ["test/app.spec.ts", "test/static.spec.ts"]
 }

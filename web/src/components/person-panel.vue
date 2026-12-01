@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
-import { useRouter } from 'vue-router';
+import { computed, ref, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 import { NButton, NModal, useMessage } from 'naive-ui';
 import PersonForm from './person-form.vue';
 import KinList from './kin-list.vue';
@@ -22,8 +22,15 @@ const props = defineProps<{
   editing: boolean;
 }>();
 
-const emit = defineEmits<{ edit: []; close: []; cancelEdit: []; saved: [id: number] }>();
+const emit = defineEmits<{
+  edit: [];
+  close: [];
+  cancelEdit: [];
+  saved: [id: number];
+  draftChange: [kind: 'child' | 'spouse' | 'parent' | null];
+}>();
 const tree = useTreeStore();
+const route = useRoute();
 const router = useRouter();
 const message = useMessage();
 const confirmDelete = ref(false);
@@ -34,6 +41,7 @@ const saving = ref(false);
 type DraftKind = 'child' | 'spouse' | 'parent';
 const DRAFT_TITLES: Record<DraftKind, string> = { child: '添加子女', spouse: '添加配偶', parent: '添加父母' };
 const draft = ref<DraftKind | null>(null);
+watch(draft, (kind) => emit('draftChange', kind));
 
 // 在面板里直接添加亲属：预填与当前人物的关系，保存走 POST /api/persons；「添加父母」在保存后再补挂关系
 const draftDetail = computed<PersonDraft | null>(() => {
@@ -123,7 +131,7 @@ async function remove() {
     await tree.removePerson(props.detail.id);
     confirmDelete.value = false;
     message.success('已删除');
-    await router.replace({ path: '/' });
+    await router.replace({ path: route.path });
     emit('close');
   } catch (error) {
     message.error(error instanceof ApiError ? error.message : '网络中断，请再试一次');
@@ -186,7 +194,7 @@ function cancel() {
 }
 
 function openPerson(id: number) {
-  void router.replace({ path: '/', query: { person: String(id) } });
+  void router.replace({ path: route.path, query: { person: String(id) } });
 }
 </script>
 
