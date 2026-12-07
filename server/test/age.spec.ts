@@ -1,4 +1,4 @@
-import { deriveAge } from '../src/people/age';
+import { deriveAge } from '@/people/age';
 
 const today = { year: 2026, month: 11, day: 25 };
 

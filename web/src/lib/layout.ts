@@ -1,5 +1,5 @@
-import type { Marriage, ParentLink, Person } from '../api/types';
-import { childLinks, rootIds, spousesOf } from './graph';
+import type { Marriage, ParentLink, Person } from '@/api/types';
+import { childLinks, rootIds, spousesOf } from '@/lib/graph';
 import {
   bloodLine,
   marriageLines,
@@ -7,7 +7,7 @@ import {
   moveLine,
   toPath,
   type DraftLine,
-} from './lines';
+} from '@/lib/lines';
 
 export interface LayoutCard {
   id: number;

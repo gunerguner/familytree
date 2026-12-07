@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { crossEntryTarget, isMobileTarget } from '../src/mobile/env';
+import { crossEntryTarget, isMobileTarget } from '@/mobile/env';
 
 describe('isMobileTarget', () => {
   it('requires a coarse pointer and a narrow short edge', () => {

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import { useTreeStore } from '../../stores/tree';
+import { useTreeStore } from '@/stores/tree';
 
 const route = useRoute();
 const router = useRouter();

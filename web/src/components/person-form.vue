@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, reactive, ref, watch } from 'vue';
 import { NButton, NForm, NFormItem, NInput, NInputNumber, NSelect, useMessage } from 'naive-ui';
-import { ApiError } from '../api/client';
-import { PERSON_FIELDS } from '../lib/person-fields';
-import { ROLE_LABELS, SEX_LABELS, type ParentRole, type Person, type PersonDraft, type PersonInput, type Sex } from '../api/types';
-import { useTreeStore } from '../stores/tree';
+import { ApiError } from '@/api/client';
+import { PERSON_FIELDS } from '@/lib/person-fields';
+import { ROLE_LABELS, SEX_LABELS, type ParentRole, type Person, type PersonDraft, type PersonInput, type Sex } from '@/api/types';
+import { useTreeStore } from '@/stores/tree';
 
 const props = defineProps<{
   detail: PersonDraft | null;

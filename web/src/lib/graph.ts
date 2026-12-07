@@ -1,4 +1,4 @@
-import type { Marriage, ParentLink, Person } from '../api/types';
+import type { Marriage, ParentLink, Person } from '@/api/types';
 
 export function spousesOf(id: number, marriages: Marriage[]) {
   return marriages

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Handle, Position, type NodeProps } from '@xyflow/vue';
-import type { PersonNode } from '../lib/flow';
+import type { PersonNode } from '@/lib/flow';
 
 defineProps<NodeProps<PersonNode>>();
 </script>

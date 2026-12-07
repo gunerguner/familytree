@@ -1,14 +1,14 @@
 import { mkdirSync } from 'fs';
 import { dirname } from 'path';
 import { DataSource } from 'typeorm';
-import { Account } from '../auth/account.entity';
-import { Session } from '../auth/session.entity';
-import { Marriage } from '../people/marriage.entity';
-import { ParentLink } from '../people/parent-link.entity';
-import { Person } from '../people/person.entity';
-import { InitMigration } from './init.migration';
-import { SexBrotherInLawMigration } from './sex-brother-in-law.migration';
-import { SexMigration } from './sex.migration';
+import { Account } from '@/auth/account.entity';
+import { Session } from '@/auth/session.entity';
+import { Marriage } from '@/people/marriage.entity';
+import { ParentLink } from '@/people/parent-link.entity';
+import { Person } from '@/people/person.entity';
+import { InitMigration } from '@/database/init.migration';
+import { SexBrotherInLawMigration } from '@/database/sex-brother-in-law.migration';
+import { SexMigration } from '@/database/sex.migration';
 
 export function createDataSource(): DataSource {
   const database = process.env.DATABASE_PATH;

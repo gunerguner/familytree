@@ -1,8 +1,8 @@
 import { Inject, Injectable, OnModuleInit } from '@nestjs/common';
 import { DataSource } from 'typeorm';
-import { AuthService } from './auth/auth.service';
-import { DATA_SOURCE } from './database/database.module';
-import { SeedService } from './seed/seed.service';
+import { AuthService } from '@/auth/auth.service';
+import { DATA_SOURCE } from '@/database/database.module';
+import { SeedService } from '@/seed/seed.service';
 
 @Injectable()
 export class StartupService implements OnModuleInit {

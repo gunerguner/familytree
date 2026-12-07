@@ -2,9 +2,9 @@
 import { computed, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { NButton, NCard, NForm, NFormItem, NInput } from 'naive-ui';
-import { ApiError } from '../api/client';
-import { sanitizeRedirect } from '../lib/redirect';
-import { useSessionStore } from '../stores/session';
+import { ApiError } from '@/api/client';
+import { sanitizeRedirect } from '@/lib/redirect';
+import { useSessionStore } from '@/stores/session';
 
 const route = useRoute();
 const router = useRouter();

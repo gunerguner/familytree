@@ -1,8 +1,8 @@
 import { Body, Controller, Delete, Get, HttpCode, Post, Req, Res } from '@nestjs/common';
 import { IsString } from 'class-validator';
 import { Request, Response } from 'express';
-import { AuthService } from './auth.service';
-import { Public } from './session.guard';
+import { AuthService } from '@/auth/auth.service';
+import { Public } from '@/auth/session.guard';
 
 class LoginDto {
   @IsString()

@@ -1,4 +1,4 @@
-import type { LayoutCard, LayoutFold, LayoutLine } from './layout';
+import type { LayoutCard, LayoutFold, LayoutLine } from '@/lib/layout';
 
 export interface DraftLine {
   kind: 'blood' | 'marriage';

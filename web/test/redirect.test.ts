@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { sanitizeRedirect } from '../src/lib/redirect';
+import { sanitizeRedirect } from '@/lib/redirect';
 
 describe('sanitizeRedirect', () => {
   it('keeps same-origin paths', () => {

@@ -1,6 +1,6 @@
-import { layout, CARD_H, CARD_W } from '../src/lib/layout';
-import { rootIds } from '../src/lib/graph';
-import type { Marriage, ParentLink, Person } from '../src/api/types';
+import { layout, CARD_H, CARD_W } from '@/lib/layout';
+import { rootIds } from '@/lib/graph';
+import type { Marriage, ParentLink, Person } from '@/api/types';
 
 function person(id: number, name: string): Person {
   return {

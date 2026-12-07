@@ -2,11 +2,11 @@ import { existsSync, readFileSync } from 'fs';
 import { join } from 'path';
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { DataSource } from 'typeorm';
-import { DATA_SOURCE } from '../database/database.module';
-import { shanghaiNow } from '../database/time';
-import { Marriage } from '../people/marriage.entity';
-import { ParentLink, ParentRole } from '../people/parent-link.entity';
-import { Person } from '../people/person.entity';
+import { DATA_SOURCE } from '@/database/database.module';
+import { shanghaiNow } from '@/database/time';
+import { Marriage } from '@/people/marriage.entity';
+import { ParentLink, ParentRole } from '@/people/parent-link.entity';
+import { Person } from '@/people/person.entity';
 
 interface SeedPerson {
   key: string;

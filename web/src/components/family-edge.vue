@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { BaseEdge, type EdgeProps } from '@xyflow/vue';
-import type { FamilyEdge } from '../lib/flow';
+import type { FamilyEdge } from '@/lib/flow';
 
 const props = defineProps<EdgeProps<FamilyEdge>>();
 const path = computed(() => props.data?.d ?? '');

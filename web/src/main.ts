@@ -1,11 +1,11 @@
 import { createApp } from 'vue';
 import { createPinia } from 'pinia';
-import App from './app.vue';
-import { setUnauthorizedHandler } from './api/client';
-import { crossEntryTarget, detectMobileTarget } from './mobile/env';
-import { router } from './router';
-import { useSessionStore } from './stores/session';
-import './styles/main.css';
+import App from '@/app.vue';
+import { setUnauthorizedHandler } from '@/api/client';
+import { crossEntryTarget, detectMobileTarget } from '@/mobile/env';
+import { router } from '@/router';
+import { useSessionStore } from '@/stores/session';
+import '@/styles/main.css';
 
 // 手机访问桌面入口时换到移动端，判断只看媒体查询
 const toMobile = crossEntryTarget({

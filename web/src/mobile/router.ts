@@ -1,8 +1,8 @@
 import { createRouter, createWebHistory } from 'vue-router';
-import { useSessionStore } from '../stores/session';
-import LoginView from '../views/login-view.vue';
-import MSearchView from './views/m-search-view.vue';
-import MTreeView from './views/m-tree-view.vue';
+import { useSessionStore } from '@/stores/session';
+import LoginView from '@/views/login-view.vue';
+import MSearchView from '@/mobile/views/m-search-view.vue';
+import MTreeView from '@/mobile/views/m-tree-view.vue';
 
 export const router = createRouter({
   history: createWebHistory(),

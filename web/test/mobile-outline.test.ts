@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { Marriage, ParentLink, Person } from '../src/api/types';
-import { ancestorIds, buildOutline } from '../src/mobile/outline';
+import type { Marriage, ParentLink, Person } from '@/api/types';
+import { ancestorIds, buildOutline } from '@/mobile/outline';
 
 function person(id: number, name: string): Person {
   return {

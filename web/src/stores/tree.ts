@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia';
-import { api } from '../api/client';
-import type { Marriage, ParentLink, Person, PersonDetail, PersonInput, TreeData } from '../api/types';
+import { api } from '@/api/client';
+import type { Marriage, ParentLink, Person, PersonDetail, PersonInput, TreeData } from '@/api/types';
 
 const COLLAPSE_KEY = 'familytree.collapsed';
 

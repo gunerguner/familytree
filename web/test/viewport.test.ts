@@ -1,4 +1,4 @@
-import { boundsOf, OPENING_MAX_ZOOM, openingViewport, READABLE_ZOOM } from '../src/lib/viewport';
+import { boundsOf, OPENING_MAX_ZOOM, openingViewport, READABLE_ZOOM } from '@/lib/viewport';
 
 describe('openingViewport', () => {
   it('keeps a readable zoom and aligns the top when the tree is wider than the screen', () => {

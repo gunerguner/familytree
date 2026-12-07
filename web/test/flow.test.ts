@@ -1,6 +1,6 @@
-import { toFlow } from '../src/lib/flow';
-import { foldNodeId, layout } from '../src/lib/layout';
-import type { Marriage, ParentLink, Person } from '../src/api/types';
+import { toFlow } from '@/lib/flow';
+import { foldNodeId, layout } from '@/lib/layout';
+import type { Marriage, ParentLink, Person } from '@/api/types';
 
 function person(id: number, name: string): Person {
   return {

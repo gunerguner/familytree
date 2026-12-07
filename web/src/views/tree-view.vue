@@ -2,12 +2,12 @@
 import { computed, onMounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { NDrawer, NDrawerContent, NLayoutHeader, NButton, useMessage } from 'naive-ui';
-import PersonPanel from '../components/person-panel.vue';
-import TreeCanvas from '../components/tree-canvas.vue';
-import { ApiError } from '../api/client';
-import { COLORS } from '../lib/tokens';
-import { useSessionStore } from '../stores/session';
-import { useTreeStore } from '../stores/tree';
+import PersonPanel from '@/components/person-panel.vue';
+import TreeCanvas from '@/components/tree-canvas.vue';
+import { ApiError } from '@/api/client';
+import { COLORS } from '@/lib/tokens';
+import { useSessionStore } from '@/stores/session';
+import { useTreeStore } from '@/stores/tree';
 
 const route = useRoute();
 const router = useRouter();

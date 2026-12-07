@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createPinia, setActivePinia } from 'pinia';
-import { useTreeStore } from '../src/stores/tree';
-import type { PersonInput } from '../src/api/types';
+import { useTreeStore } from '@/stores/tree';
+import type { PersonInput } from '@/api/types';
 
 const person = {
   id: 7,

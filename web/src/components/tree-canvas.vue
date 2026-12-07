@@ -3,14 +3,14 @@ import { computed, nextTick, ref, watch } from 'vue';
 import { NSelect } from 'naive-ui';
 import { Panel, VueFlow, type NodeMouseEvent, type VueFlowInstance } from '@xyflow/vue';
 import '@xyflow/vue/dist/style.css';
-import type { Marriage, ParentLink, Person } from '../api/types';
-import { toFlow, type FamilyEdge, type FlowNode, type PersonNode } from '../lib/flow';
-import { CARD_H, CARD_W, layout } from '../lib/layout';
-import { boundsOf, CANVAS_MAX_ZOOM, CANVAS_MIN_ZOOM, openingViewport } from '../lib/viewport';
-import CanvasTools from './canvas-tools.vue';
-import FamilyEdgePath from './family-edge.vue';
-import FamilyUnit from './family-unit.vue';
-import FoldNode from './fold-node.vue';
+import type { Marriage, ParentLink, Person } from '@/api/types';
+import { toFlow, type FamilyEdge, type FlowNode, type PersonNode } from '@/lib/flow';
+import { CARD_H, CARD_W, layout } from '@/lib/layout';
+import { boundsOf, CANVAS_MAX_ZOOM, CANVAS_MIN_ZOOM, openingViewport } from '@/lib/viewport';
+import CanvasTools from '@/components/canvas-tools.vue';
+import FamilyEdgePath from '@/components/family-edge.vue';
+import FamilyUnit from '@/components/family-unit.vue';
+import FoldNode from '@/components/fold-node.vue';
 
 const props = defineProps<{
   persons: Person[];

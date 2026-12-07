@@ -6,8 +6,8 @@ import assert from 'node:assert/strict';
 import { NestFactory } from '@nestjs/core';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import request from 'supertest';
-import { AppModule } from '../src/app.module';
-import { configureApp } from '../src/app-setup';
+import { AppModule } from '@/app.module';
+import { configureApp } from '@/app-setup';
 
 const dir = mkdtempSync(join(tmpdir(), 'familytree-static-'));
 const staticDir = join(dir, 'static');

@@ -1,10 +1,10 @@
 import { Module } from '@nestjs/common';
 import { ServeStaticModule } from '@nestjs/serve-static';
-import { AuthModule } from './auth/auth.module';
-import { DatabaseModule } from './database/database.module';
-import { PeopleModule } from './people/people.module';
-import { SeedService } from './seed/seed.service';
-import { StartupService } from './startup.service';
+import { AuthModule } from '@/auth/auth.module';
+import { DatabaseModule } from '@/database/database.module';
+import { PeopleModule } from '@/people/people.module';
+import { SeedService } from '@/seed/seed.service';
+import { StartupService } from '@/startup.service';
 
 @Module({
   imports: [

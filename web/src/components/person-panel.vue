@@ -2,10 +2,10 @@
 import { computed, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { NButton, NModal, useMessage } from 'naive-ui';
-import PersonForm from './person-form.vue';
-import KinList from './kin-list.vue';
-import { ApiError } from '../api/client';
-import { PERSON_FIELDS } from '../lib/person-fields';
+import PersonForm from '@/components/person-form.vue';
+import KinList from '@/components/kin-list.vue';
+import { ApiError } from '@/api/client';
+import { PERSON_FIELDS } from '@/lib/person-fields';
 import {
   ROLE_LABELS,
   SEX_LABELS,
@@ -13,8 +13,8 @@ import {
   type PersonDetail,
   type PersonDraft,
   type PersonInput,
-} from '../api/types';
-import { useTreeStore } from '../stores/tree';
+} from '@/api/types';
+import { useTreeStore } from '@/stores/tree';
 
 const props = defineProps<{
   detail: PersonDetail | null;

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Sex } from '../api/types';
+import type { Sex } from '@/api/types';
 
 interface KinItem {
   key: string;

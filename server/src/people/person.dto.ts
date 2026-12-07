@@ -7,7 +7,7 @@ import {
   IsString,
   ValidateNested,
 } from 'class-validator';
-import { PARENT_ROLES, ParentRole } from './parent-link.entity';
+import { PARENT_ROLES, ParentRole } from '@/people/parent-link.entity';
 
 export class ParentInput {
   @IsInt()

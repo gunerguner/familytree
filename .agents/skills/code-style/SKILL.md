@@ -26,6 +26,7 @@ description: Familytree 仓库的代码风格规范，约束重复代码、现�
 - 组件一律 `<script setup lang="ts">`。可复用的纯计算放 `lib/`，跨页面状态放 Pinia store，不把请求散落在组件里。
 - 数组处理用 `map` / `filter` / `find` / `some` / `flatMap`。查找不要写 `filter(...)[0]`。建索引用 `new Map`。不可变更新用展开，不直接改入参或 store 里的数组。
 - 后端结构化数据用实体和 DTO，不用裸对象在层与层之间传一串看不懂的字段。JSON 边界保持现有的 camelCase。
+- 项目内引用写 `@/`（相对各自的 `src`），不要写 `./` 或 `../`。Node 内置模块和第三方包仍用包名。
 
 **通用**
 

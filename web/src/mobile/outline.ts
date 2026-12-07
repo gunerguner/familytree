@@ -1,5 +1,5 @@
-import type { Marriage, ParentLink, Person } from '../api/types';
-import { childLinks, rootIds, spousesOf } from '../lib/graph';
+import type { Marriage, ParentLink, Person } from '@/api/types';
+import { childLinks, rootIds, spousesOf } from '@/lib/graph';
 
 // 移动端大纲的一行：主行是血亲链上的人，配偶行是同一代里挂在本人下面的「配」
 export interface OutlineRow {

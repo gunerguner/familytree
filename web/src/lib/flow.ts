@@ -1,7 +1,7 @@
 import type { Edge, Node } from '@xyflow/vue';
-import type { Person } from '../api/types';
-import { foldNodeId, type LayoutResult } from './layout';
-import { COLORS } from './tokens';
+import type { Person } from '@/api/types';
+import { foldNodeId, type LayoutResult } from '@/lib/layout';
+import { COLORS } from '@/lib/tokens';
 
 export interface PersonNodeData extends Record<string, unknown> {
   person: Person;

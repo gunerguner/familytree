@@ -1,12 +1,12 @@
 import { Inject, Injectable, Logger, UnauthorizedException } from '@nestjs/common';
 import { Request, Response } from 'express';
 import { DataSource, Repository } from 'typeorm';
-import { DATA_SOURCE } from '../database/database.module';
-import { shanghaiNow } from '../database/time';
-import { Account } from './account.entity';
-import { hashPassword, verifyPassword } from './password';
-import { Session } from './session.entity';
-import { issueToken, tokenHash } from './token';
+import { DATA_SOURCE } from '@/database/database.module';
+import { shanghaiNow } from '@/database/time';
+import { Account } from '@/auth/account.entity';
+import { hashPassword, verifyPassword } from '@/auth/password';
+import { Session } from '@/auth/session.entity';
+import { issueToken, tokenHash } from '@/auth/token';
 
 const COOKIE = 'familytree_session';
 const SESSION_MS = 14 * 24 * 60 * 60 * 1000;

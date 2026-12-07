@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { NButton } from 'naive-ui';
 import { useVueFlow } from '@xyflow/vue';
-import { OVERVIEW_PADDING } from '../lib/viewport';
+import { OVERVIEW_PADDING } from '@/lib/viewport';
 
 const emit = defineEmits<{ create: [] }>();
 const { zoomIn, zoomOut, fitView } = useVueFlow();

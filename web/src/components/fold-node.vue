@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Handle, Position, type NodeProps } from '@xyflow/vue';
-import type { FoldNode } from '../lib/flow';
+import type { FoldNode } from '@/lib/flow';
 
 defineProps<NodeProps<FoldNode>>();
 </script>

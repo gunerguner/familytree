@@ -1,8 +1,8 @@
 import 'reflect-metadata';
 import { DataSource } from 'typeorm';
-import { applyDefaults, loadEnvFile } from './config';
-import { openDataSource } from './database/data-source';
-import { hashPassword } from './auth/password';
+import { applyDefaults, loadEnvFile } from '@/config';
+import { openDataSource } from '@/database/data-source';
+import { hashPassword } from '@/auth/password';
 
 async function main() {
   loadEnvFile();

@@ -9,8 +9,8 @@ import {
   Patch,
   Post,
 } from '@nestjs/common';
-import { PersonInput } from './person.dto';
-import { PeopleService } from './people.service';
+import { PersonInput } from '@/people/person.dto';
+import { PeopleService } from '@/people/people.service';
 
 @Controller()
 export class PeopleController {

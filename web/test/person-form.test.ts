@@ -2,8 +2,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
 import { createPinia, setActivePinia } from 'pinia';
-import PersonForm from '../src/components/person-form.vue';
-import type { PersonDraft } from '../src/api/types';
+import PersonForm from '@/components/person-form.vue';
+import type { PersonDraft } from '@/api/types';
 
 vi.mock('naive-ui', () => ({
   NButton: { inheritAttrs: false, template: '<button><slot /></button>' },
@@ -34,7 +34,7 @@ describe('person form', () => {
   it('blocks submission without a name', async () => {
     const savePerson = vi.fn();
     const wrapper = mount(PersonForm, { props: { detail: null } });
-    const tree = (await import('../src/stores/tree')).useTreeStore();
+    const tree = (await import('@/stores/tree')).useTreeStore();
     tree.savePerson = savePerson;
     await submit(wrapper);
     expect(savePerson).not.toHaveBeenCalled();
@@ -43,7 +43,7 @@ describe('person form', () => {
   it('creates a person and emits saved', async () => {
     const savePerson = vi.fn().mockResolvedValue({ detail: savedDetail, refreshed: true });
     const wrapper = mount(PersonForm, { props: { detail: null } });
-    const tree = (await import('../src/stores/tree')).useTreeStore();
+    const tree = (await import('@/stores/tree')).useTreeStore();
     tree.savePerson = savePerson;
     const inner = (wrapper.vm.$ as unknown as { setupState: Record<string, unknown> }).setupState;
     (inner.form as { name: string; sex: string }).name = '测试娃';
@@ -60,7 +60,7 @@ describe('person form', () => {
   it('prefills a draft parent relation and creates without an id', async () => {
     const savePerson = vi.fn().mockResolvedValue({ detail: savedDetail, refreshed: true });
     const wrapper = mount(PersonForm, { props: { detail: null } });
-    const tree = (await import('../src/stores/tree')).useTreeStore();
+    const tree = (await import('@/stores/tree')).useTreeStore();
     tree.savePerson = savePerson;
     const draft: PersonDraft = {
       name: '',

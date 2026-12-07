@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { NConfigProvider, NMessageProvider } from 'naive-ui';
 import { RouterView } from 'vue-router';
-import { themeOverrides } from './theme';
+import { themeOverrides } from '@/theme';
 </script>
 
 <template>

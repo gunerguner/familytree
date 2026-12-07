@@ -6,14 +6,14 @@ import {
   UnprocessableEntityException,
 } from '@nestjs/common';
 import { DataSource, EntityManager } from 'typeorm';
-import { openingAnchor } from '../config';
-import { DATA_SOURCE } from '../database/database.module';
-import { shanghaiNow, shanghaiToday } from '../database/time';
-import { deriveAge } from './age';
-import { Marriage } from './marriage.entity';
-import { ParentLink, ParentRole } from './parent-link.entity';
-import { PersonInput } from './person.dto';
-import { Person } from './person.entity';
+import { openingAnchor } from '@/config';
+import { DATA_SOURCE } from '@/database/database.module';
+import { shanghaiNow, shanghaiToday } from '@/database/time';
+import { deriveAge } from '@/people/age';
+import { Marriage } from '@/people/marriage.entity';
+import { ParentLink, ParentRole } from '@/people/parent-link.entity';
+import { PersonInput } from '@/people/person.dto';
+import { Person } from '@/people/person.entity';
 
 const SORT_PRIORITY: ParentRole[] = [
   'father',

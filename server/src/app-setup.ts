@@ -2,7 +2,7 @@ import { BadRequestException, INestApplication, ValidationPipe } from '@nestjs/c
 import { existsSync } from 'fs';
 import { join } from 'path';
 import { NextFunction, Request, Response } from 'express';
-import { ApiExceptionFilter } from './api-exception.filter';
+import { ApiExceptionFilter } from '@/api-exception.filter';
 
 function securityHeaders(_req: Request, res: Response, next: NextFunction) {
   res.setHeader('X-Content-Type-Options', 'nosniff');

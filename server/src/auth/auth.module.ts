@@ -1,8 +1,8 @@
 import { Module } from '@nestjs/common';
 import { APP_GUARD } from '@nestjs/core';
-import { AuthService } from './auth.service';
-import { SessionController } from './session.controller';
-import { SessionGuard } from './session.guard';
+import { AuthService } from '@/auth/auth.service';
+import { SessionController } from '@/auth/session.controller';
+import { SessionGuard } from '@/auth/session.guard';
 
 @Module({
   controllers: [SessionController],

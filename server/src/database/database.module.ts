@@ -1,5 +1,5 @@
 import { Global, Module } from '@nestjs/common';
-import { openDataSource } from './data-source';
+import { openDataSource } from '@/database/data-source';
 
 export const DATA_SOURCE = 'DATA_SOURCE';
 

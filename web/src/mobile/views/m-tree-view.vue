@@ -2,13 +2,13 @@
 import { computed, onMounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useMessage } from 'naive-ui';
-import PersonPanel from '../../components/person-panel.vue';
-import { ApiError } from '../../api/client';
-import { useSessionStore } from '../../stores/session';
-import { useTreeStore } from '../../stores/tree';
-import MOutline from '../components/m-outline.vue';
-import MSheet from '../components/m-sheet.vue';
-import { ancestorIds } from '../outline';
+import PersonPanel from '@/components/person-panel.vue';
+import { ApiError } from '@/api/client';
+import { useSessionStore } from '@/stores/session';
+import { useTreeStore } from '@/stores/tree';
+import MOutline from '@/mobile/components/m-outline.vue';
+import MSheet from '@/mobile/components/m-sheet.vue';
+import { ancestorIds } from '@/mobile/outline';
 
 const route = useRoute();
 const router = useRouter();

@@ -1,5 +1,5 @@
 import type { GlobalThemeOverrides } from 'naive-ui';
-import { COLORS } from './lib/tokens';
+import { COLORS } from '@/lib/tokens';
 
 export const themeOverrides: GlobalThemeOverrides = {
   common: {

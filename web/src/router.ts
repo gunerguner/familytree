@@ -1,7 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router';
-import { useSessionStore } from './stores/session';
-import LoginView from './views/login-view.vue';
-import TreeView from './views/tree-view.vue';
+import { useSessionStore } from '@/stores/session';
+import LoginView from '@/views/login-view.vue';
+import TreeView from '@/views/tree-view.vue';
 
 export const router = createRouter({
   history: createWebHistory(),

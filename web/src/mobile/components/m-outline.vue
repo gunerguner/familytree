@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue';
-import type { Marriage, ParentLink, Person } from '../../api/types';
-import { buildOutline } from '../outline';
+import type { Marriage, ParentLink, Person } from '@/api/types';
+import { buildOutline } from '@/mobile/outline';
 
 const props = defineProps<{
   persons: Person[];
