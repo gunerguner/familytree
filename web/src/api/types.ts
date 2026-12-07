@@ -47,6 +47,7 @@ export interface TreeData {
   persons: Person[];
   parents: ParentLink[];
   marriages: Marriage[];
+  openingAnchor?: string | null;
 }
 
 export interface PersonDetail extends Person {

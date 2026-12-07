@@ -6,6 +6,7 @@ import {
   UnprocessableEntityException,
 } from '@nestjs/common';
 import { DataSource, EntityManager } from 'typeorm';
+import { openingAnchor } from '../config';
 import { DATA_SOURCE } from '../database/database.module';
 import { shanghaiNow, shanghaiToday } from '../database/time';
 import { deriveAge } from './age';
@@ -52,6 +53,7 @@ export class PeopleService {
         label: marriage.label,
         sortOrder: marriage.sortOrder,
       })),
+      openingAnchor: openingAnchor(),
     };
   }
 

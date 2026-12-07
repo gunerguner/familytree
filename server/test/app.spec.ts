@@ -76,6 +76,7 @@ describe('familytree api', () => {
       tree.body.persons.some((person: { name: string }) => person.name === '张尔寿'),
       true,
     );
+    assert.equal(tree.body.openingAnchor, null);
     const logout = await agent().delete('/api/session').set('X-Familytree', '1').set('Cookie', cookie);
     assert.equal(logout.status, 204);
     const again = await agent().get('/api/tree').set('Cookie', cookie);
@@ -85,6 +86,17 @@ describe('familytree api', () => {
       .set('X-Familytree', '1')
       .send({ username: 'zhang', password: 'password1' });
     cookie = cookieFrom(relogin);
+  });
+
+  it('returns the configured opening anchor name', async () => {
+    process.env.OPENING_ANCHOR = ' 张之诚 ';
+    try {
+      const tree = await agent().get('/api/tree').set('Cookie', cookie);
+      assert.equal(tree.status, 200);
+      assert.equal(tree.body.openingAnchor, '张之诚');
+    } finally {
+      delete process.env.OPENING_ANCHOR;
+    }
   });
 
   it('creates a person with no parents', async () => {

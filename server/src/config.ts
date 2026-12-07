@@ -37,3 +37,8 @@ export function applyDefaults(): void {
     process.exit(1);
   }
 }
+
+export function openingAnchor(): string | null {
+  const name = (process.env.OPENING_ANCHOR ?? '').trim();
+  return name.length ? name : null;
+}

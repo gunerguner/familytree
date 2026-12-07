@@ -4,8 +4,9 @@ import { NSelect } from 'naive-ui';
 import { Panel, VueFlow, type NodeMouseEvent, type VueFlowInstance } from '@xyflow/vue';
 import '@xyflow/vue/dist/style.css';
 import type { Marriage, ParentLink, Person } from '../api/types';
-import { toFlow, type FamilyEdge, type FlowNode } from '../lib/flow';
+import { toFlow, type FamilyEdge, type FlowNode, type PersonNode } from '../lib/flow';
 import { CARD_H, CARD_W, layout } from '../lib/layout';
+import { boundsOf, CANVAS_MAX_ZOOM, CANVAS_MIN_ZOOM, openingViewport } from '../lib/viewport';
 import CanvasTools from './canvas-tools.vue';
 import FamilyEdgePath from './family-edge.vue';
 import FamilyUnit from './family-unit.vue';
@@ -16,19 +17,33 @@ const props = defineProps<{
   parents: ParentLink[];
   marriages: Marriage[];
   collapsed: number[];
+  openingAnchor: string | null;
   selectedId: number | null;
 }>();
 
 const emit = defineEmits<{ select: [id: number]; toggle: [id: number]; create: [] }>();
 
+function isPersonNode(node: FlowNode): node is PersonNode {
+  return node.type === 'person';
+}
+
+function openingAnchorX(nodes: FlowNode[]) {
+  const name = props.openingAnchor;
+  if (!name) return undefined;
+  const node = nodes.find((item) => isPersonNode(item) && item.data.person.name === name);
+  if (!node) return undefined;
+  return node.position.x + (node.width ?? CARD_W) / 2;
+}
+
 const flow = ref<VueFlowInstance<FlowNode, FamilyEdge> | null>(null);
+const frame = ref<HTMLElement | null>(null);
 const focusPersonId = ref<number | null>(null);
 const pendingFit = ref(false);
 const graph = computed(() =>
   toFlow(layout(props.persons, props.parents, props.marriages, new Set(props.collapsed)), props.persons, props.selectedId),
 );
 
-// 数据首次到达（含新建首个根人物后）时全图适配一次
+// 数据首次到达（含新建首个根人物后）时按可读缩放打开一次，不把整树缩进一屏
 watch(
   () => props.persons.length,
   (count, before) => {
@@ -57,10 +72,17 @@ watch(
     void nextTick(() => {
       if (!flow.value) return;
       // 折叠/展开会让布局整体重排；把视口平滑居中到刚被点击的人物上，避免视野丢失。
-      if (pendingFit.value) {
-        pendingFit.value = false;
-        void flow.value.fitView({ padding: 0.2, duration: 250 });
+      // 深链或点选同时发生时只居中该人，不再套一层全树视口。
+      if (pendingFit.value && focusId == null && frame.value) {
+        const bounds = boundsOf(value.nodes);
+        if (bounds) {
+          void flow.value.setViewport(
+            openingViewport(bounds, frame.value.clientWidth, frame.value.clientHeight, openingAnchorX(value.nodes)),
+            { duration: 250 },
+          );
+        }
       }
+      if (pendingFit.value) pendingFit.value = false;
       if (focusId == null) return;
       const node = value.nodes.find((item) => item.id === String(focusId));
       if (!node) return;
@@ -91,7 +113,7 @@ const searchOptions = computed(() =>
 </script>
 
 <template>
-  <div class="tree-flow">
+  <div ref="frame" class="tree-flow">
     <VueFlow
       ref="flow"
       :nodes="graph.nodes"
@@ -103,8 +125,8 @@ const searchOptions = computed(() =>
       :select-nodes-on-drag="false"
       :zoom-on-double-click="false"
       :elevate-nodes-on-select="false"
-      :min-zoom="0.4"
-      :max-zoom="1.8"
+      :min-zoom="CANVAS_MIN_ZOOM"
+      :max-zoom="CANVAS_MAX_ZOOM"
       :delete-key-code="null"
       :selection-key-code="null"
       :multi-selection-key-code="null"

@@ -61,15 +61,15 @@ interface Unit {
   folds: LayoutFold[];
 }
 
-export const CARD_W = 112;
-export const CARD_H = 48;
+export const CARD_W = 144;
+export const CARD_H = 56;
 
-const MARGIN = 48;
-const ROOT_GAP = 80;
-const SPOUSE_GAP = 36;
+const MARGIN = 32;
+const ROOT_GAP = 48;
+const SPOUSE_GAP = 20;
 const CARD_GAP = 12;
-const GROUP_GAP = 28;
-const GENERATION_GAP = 56;
+const GROUP_GAP = 20;
+const GENERATION_GAP = 44;
 const FOLD_STUB = 22;
 
 function anchorOf(cards: LayoutCard[], key: number) {

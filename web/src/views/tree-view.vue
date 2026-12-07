@@ -108,6 +108,7 @@ onMounted(() => {
         :parents="tree.parents"
         :marriages="tree.marriages"
         :collapsed="tree.collapsed"
+        :opening-anchor="tree.openingAnchor"
         :selected-id="creating ? null : personId"
         @select="select"
         @toggle="tree.toggle"

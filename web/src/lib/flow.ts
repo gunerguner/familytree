@@ -23,7 +23,7 @@ export type FoldNode = Node<FoldNodeData, 'fold'>;
 export type FlowNode = PersonNode | FoldNode;
 export type FamilyEdge = Edge<FamilyEdgeData, 'family'>;
 
-const FOLD_SIZE = 36;
+const FOLD_SIZE = 22;
 
 export function toFlow(result: LayoutResult, persons: Person[], selectedId: number | null) {
   const people = new Map(persons.map((person) => [person.id, person]));

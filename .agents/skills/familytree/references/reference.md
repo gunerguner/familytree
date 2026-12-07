@@ -238,6 +238,7 @@ Cookie 名 `familytree_session`。值是 `base64url(32 字节随机数) + "." + 
 | `PORT` | 开发 3000，容器 8080 |
 | `NODE_ENV` | 生产 `production` |
 | `TZ` | 镜像设为 `Asia/Shanghai` |
+| `OPENING_ANCHOR` | 可选。桌面族谱首次打开时水平居中的人名。留空或未设置则居中整棵树。随 `GET /api/tree` 的 `openingAnchor` 下发 |
 
 ---
 

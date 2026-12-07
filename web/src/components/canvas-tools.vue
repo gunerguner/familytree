@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { NButton } from 'naive-ui';
 import { useVueFlow } from '@xyflow/vue';
+import { OVERVIEW_PADDING } from '../lib/viewport';
 
 const emit = defineEmits<{ create: [] }>();
 const { zoomIn, zoomOut, fitView } = useVueFlow();
@@ -10,7 +11,7 @@ function zoom(direction: 'in' | 'out') {
 }
 
 function resetView() {
-  void fitView({ padding: 0.2, duration: 250 });
+  void fitView({ padding: OVERVIEW_PADDING, duration: 250 });
 }
 </script>
 

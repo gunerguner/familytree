@@ -18,6 +18,7 @@ export const useTreeStore = defineStore('tree', {
     persons: [] as Person[],
     parents: [] as ParentLink[],
     marriages: [] as Marriage[],
+    openingAnchor: null as string | null,
     detail: null as PersonDetail | null,
     collapsed: readCollapsed(),
   }),
@@ -27,6 +28,8 @@ export const useTreeStore = defineStore('tree', {
       this.persons = data.persons;
       this.parents = data.parents;
       this.marriages = data.marriages;
+      const anchor = data.openingAnchor?.trim() ?? '';
+      this.openingAnchor = anchor.length ? anchor : null;
     },
     toggle(id: number) {
       this.collapsed = this.collapsed.includes(id)

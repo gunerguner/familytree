@@ -49,6 +49,7 @@ describe('tree store', () => {
     );
     await store.loadTree();
     expect(store.persons).toEqual([person]);
+    expect(store.openingAnchor).toBeNull();
   });
 
   it('keeps the save successful when the tree refresh fails', async () => {
