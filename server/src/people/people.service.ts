@@ -69,10 +69,11 @@ export class PeopleService {
       .orderBy('m.sort_order', 'ASC')
       .addOrderBy('m.id', 'ASC')
       .getMany();
-    const ids = new Set<number>();
-    for (const link of parents) ids.add(link.parentId);
-    for (const link of childLinks) ids.add(link.childId);
-    for (const marriage of marriages) ids.add(marriage.aId === id ? marriage.bId : marriage.aId);
+    const ids = new Set([
+      ...parents.map((link) => link.parentId),
+      ...childLinks.map((link) => link.childId),
+      ...marriages.map((marriage) => (marriage.aId === id ? marriage.bId : marriage.aId)),
+    ]);
     const related = ids.size
       ? await this.dataSource
           .getRepository(Person)

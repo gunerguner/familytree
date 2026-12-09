@@ -96,15 +96,12 @@ export class AuthService {
   private readCookie(req: Request): string | undefined {
     const header = req.headers.cookie;
     if (!header) return undefined;
-    for (const part of header.split(';')) {
-      const trimmed = part.trim();
-      const eq = trimmed.indexOf('=');
-      if (eq < 0) continue;
-      if (trimmed.slice(0, eq) === COOKIE) {
-        return decodeURIComponent(trimmed.slice(eq + 1));
-      }
-    }
-    return undefined;
+    const part = header
+      .split(';')
+      .map((item) => item.trim())
+      .find((item) => item.startsWith(`${COOKIE}=`));
+    if (!part) return undefined;
+    return decodeURIComponent(part.slice(COOKIE.length + 1));
   }
 
   private setCookie(res: Response, value: string, expires: Date): void {

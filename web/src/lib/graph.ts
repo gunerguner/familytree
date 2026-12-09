@@ -35,14 +35,14 @@ function preferRoot(a: number, b: number, counts: Map<number, number>) {
 export function rootIds(persons: Person[], parents: ParentLink[], marriages: Marriage[]) {
   const hasParent = new Set(parents.map((link) => link.childId));
   const counts = new Map(persons.map((person) => [person.id, descendantCount(person.id, parents)]));
-  const roots: number[] = [];
-  for (const person of persons) {
-    if (hasParent.has(person.id)) continue;
-    const side = spousesOf(person.id, marriages).some((spouse) => {
-      if (hasParent.has(spouse.id)) return true;
-      return preferRoot(person.id, spouse.id, counts) !== person.id;
-    });
-    if (!side) roots.push(person.id);
-  }
-  return roots.sort((a, b) => a - b);
+  return persons
+    .filter((person) => {
+      if (hasParent.has(person.id)) return false;
+      return !spousesOf(person.id, marriages).some((spouse) => {
+        if (hasParent.has(spouse.id)) return true;
+        return preferRoot(person.id, spouse.id, counts) !== person.id;
+      });
+    })
+    .map((person) => person.id)
+    .sort((a, b) => a - b);
 }

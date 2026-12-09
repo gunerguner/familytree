@@ -31,12 +31,10 @@ export function moveFold(fold: LayoutFold, dx: number, dy: number): LayoutFold {
 }
 
 export function marriageLines(cards: LayoutCard[]): DraftLine[] {
-  const lines: DraftLine[] = [];
-  for (let index = 0; index < cards.length - 1; index += 1) {
-    const left = cards[index];
+  return cards.slice(0, -1).map((left, index) => {
     const right = cards[index + 1];
     const y = left.y + left.height / 2;
-    lines.push({
+    return {
       kind: 'marriage',
       source: String(left.id),
       target: String(right.id),
@@ -44,9 +42,8 @@ export function marriageLines(cards: LayoutCard[]): DraftLine[] {
       y1: y,
       x2: right.x,
       y2: y,
-    });
-  }
-  return lines;
+    };
+  });
 }
 
 export interface BloodLineInput {
